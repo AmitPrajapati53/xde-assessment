@@ -12,11 +12,10 @@ MAX_SEARCH_RESULTS = 1000
 REQUEST_TIMEOUT_SECONDS = 10.0
 
 
-def _build_iiif_url(iiif_base: str, image_id: str | None, width: int) -> str | None:
+def _build_iiif_url(_iiif_base: str, image_id: str | None, width: int) -> str | None:
     if not image_id:
         return None
-    base = iiif_base.rstrip("/")
-    return f"{base}/{image_id}/full/{width},/0/default.jpg"
+    return f"/search/image/{image_id}?w={width}"
 
 
 async def search_artworks(

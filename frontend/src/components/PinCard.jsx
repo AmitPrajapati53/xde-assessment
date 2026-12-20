@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { api } from "../api/client";
+import { api, resolveImageUrl } from "../api/client";
 
 export default function PinCard({ pin, onPinUpdated, onPinRemoved }) {
   const [imgFailed, setImgFailed] = useState(false);
@@ -8,6 +8,7 @@ export default function PinCard({ pin, onPinUpdated, onPinRemoved }) {
   const [savingNote, setSavingNote] = useState(false);
   const [removing, setRemoving] = useState(false);
   const [errorMsg, setErrorMsg] = useState("");
+  const imageSrc = resolveImageUrl(pin.image_url);
 
   function startEditing() {
     setNoteDraft(pin.note || "");
@@ -56,9 +57,9 @@ export default function PinCard({ pin, onPinUpdated, onPinRemoved }) {
   return (
     <article className="card">
       <div className="card-media">
-        {pin.image_url && !imgFailed ? (
+        {imageSrc && !imgFailed ? (
           <img
-            src={pin.image_url}
+            src={imageSrc}
             alt={pin.title}
             loading="lazy"
             onError={() => setImgFailed(true)}

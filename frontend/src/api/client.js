@@ -106,3 +106,17 @@ export const api = {
   patch: (path, body, options) => apiRequest(path, { ...options, method: "PATCH", body }),
   delete: (path, options) => apiRequest(path, { ...options, method: "DELETE" }),
 };
+
+const ARTIC_IIIF_RE = /^https?:\/\/www\.artic\.edu\/iiif\/2\/([0-9a-fA-F-]+)\//;
+
+export function resolveImageUrl(url) {
+  if (!url) return "";
+  if (url.startsWith("/")) {
+    return `${API_BASE_URL}${url}`;
+  }
+  const match = url.match(ARTIC_IIIF_RE);
+  if (match) {
+    return `${API_BASE_URL}/search/image/${match[1]}?w=400`;
+  }
+  return url;
+}

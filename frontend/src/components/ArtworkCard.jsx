@@ -1,10 +1,11 @@
 import { useEffect, useState } from "react";
-import { api } from "../api/client";
+import { api, resolveImageUrl } from "../api/client";
 
 export default function ArtworkCard({ artwork, selectedBoardId, hasBoards }) {
   const [imgFailed, setImgFailed] = useState(false);
   const [saving, setSaving] = useState(false);
   const [status, setStatus] = useState(null); // { type: "success" | "error", text: string }
+  const imageSrc = resolveImageUrl(artwork.image_url);
 
   // Reset per-card save badge when user switches target board
   useEffect(() => {
@@ -39,9 +40,9 @@ export default function ArtworkCard({ artwork, selectedBoardId, hasBoards }) {
   return (
     <article className="card">
       <div className="card-media">
-        {artwork.image_url && !imgFailed ? (
+        {imageSrc && !imgFailed ? (
           <img
-            src={artwork.image_url}
+            src={imageSrc}
             alt={artwork.title}
             loading="lazy"
             onError={() => setImgFailed(true)}

@@ -1,16 +1,18 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
+import { resolveImageUrl } from "../api/client";
 
 export default function BoardCard({ board }) {
   const [imgFailed, setImgFailed] = useState(false);
   const countLabel = `${board.pin_count} ${board.pin_count === 1 ? "pin" : "pins"}`;
+  const coverSrc = resolveImageUrl(board.cover_image_url);
 
   return (
     <Link to={`/boards/${board.id}`} className="card">
       <div className="card-media">
-        {board.cover_image_url && !imgFailed ? (
+        {coverSrc && !imgFailed ? (
           <img
-            src={board.cover_image_url}
+            src={coverSrc}
             alt={board.title}
             loading="lazy"
             onError={() => setImgFailed(true)}

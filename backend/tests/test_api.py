@@ -179,6 +179,6 @@ def test_search_proxy(client: TestClient):
         assert body["items"][0]["external_id"] == 16568
         assert (
             body["items"][0]["image_url"]
-            == "https://www.artic.edu/iiif/2/3c27b499-af56-f0d5-93b5-a7f2f1ad5813/full/400,/0/default.jpg"
+            == "/search/image/3c27b499-af56-f0d5-93b5-a7f2f1ad5813?w=400"
         )
         assert body["pagination"]["total_pages"] == 3
