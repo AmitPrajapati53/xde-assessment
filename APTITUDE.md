@@ -18,7 +18,7 @@
 12. C. In environment variables on the server, kept out of the repository
 13. B. Revoke or rotate the key immediately, then remove it from the history
 14. B. useEffect
-15. b.  The browser is blocking a cross-origin request, so the API must allow that origin in its CORS headers
+15. b.  The browser is blocking a cross-origin request, so the API must allow that origin in its CORS headers.
 
 ## Short Answers (about 5 lines each)
 

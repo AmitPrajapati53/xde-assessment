@@ -52,7 +52,7 @@ Built for the **XDE Studios Full Stack Developer Intern Take-Home Assessment**.
 
 1. **Frontend (`frontend/`):** React 18 + Vite + React Router SPA. Stores the JWT in `localStorage` and sends it on every protected request via a centralized `fetch` wrapper (`src/api/client.js`). All pin/note/board mutations update React state immediately without a full page reload.
 2. **Backend (`backend/`):** Modular FastAPI application (`app/models/`, `app/schemas/`, `app/services/`, `app/routers/`). Validates input with Pydantic, hashes passwords with `bcrypt`, enforces per-user ownership on every board and pin, and proxies artwork searches to the Art Institute of Chicago API so external calls never happen directly from the browser.
-3. **Database:** PostgreSQL on Neon with foreign keys (`ON DELETE CASCADE`) and a composite unique constraint `UNIQUE(board_id, external_id)` preventing duplicate pins on the same board. `backend/schema.sql` contains the full DDL.
+3. **Database:** PostgreSQL on Neon with foreign keys (`ON DELETE CASCADE`) and a composite unique constraint `UNIQUE(board_id, external_id)` preventing duplicate pins on the same board. `backend/schema.sql` contains the full DDL
 
 ---
 
