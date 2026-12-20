@@ -1,0 +1,34 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.venv/
+venv/
+.env
+env/
+.pytest_cache/
+.coverage
+
+# Environment & secrets
+.env
+.env.local
+.env.*.local
+*.sqlite
+*.db
+
+# Node / Frontend
+node_modules/
+dist/
+dist-ssr/
+*.local
+
+# IDE & OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Assessment PDF (optional: keep local)
+# Remove the line below if you intentionally want to commit the PDF
+*.pdf
