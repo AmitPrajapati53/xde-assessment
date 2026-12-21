@@ -8,12 +8,10 @@ Built for the **XDE Studios Full Stack Developer Intern Take-Home Assessment**.
 
 ## Live Deployment
 
-> Replace the two URLs below with your live Render & Vercel URLs once deployed.
-
-* **Frontend (Vercel):** `https://<your-app>.vercel.app`
-* **Backend API (Render):** `https://<your-api>.onrender.com`
-* **Interactive API Docs (Swagger):** `https://<your-api>.onrender.com/docs`
-* **Demo Account:** `demo@moodboard.dev` / `DemoPassword123!`
+* **Frontend (Vercel):** https://xde-assessment.vercel.app
+* **Backend API (Render):** https://xde-assessment.onrender.com
+* **Interactive API Docs (Swagger):** https://xde-assessment.onrender.com/docs
+* **Demo Account:** `amit@gmail.com` / `amit1234`
 
 > **Free-Tier Cold Start Note:** The backend is hosted on Render's free tier, which sleeps after 15 minutes of inactivity. The very first request after an idle period may take **30–50 seconds** while the container wakes up.
 
@@ -85,6 +83,7 @@ All error responses follow a consistent JSON envelope:
 | `PATCH /pins/{id}` | Required (owner) | Edit a pin's note | `200`, `400`, `401`, `403`, `404` |
 | `DELETE /pins/{id}` | Required (owner) | Remove a pin from a board | `200`, `401`, `403`, `404` |
 | `GET /search?q=...&page=1&limit=12` | Required | Backend proxy for Art Institute of Chicago search with pagination | `200`, `400`, `401`, `502` |
+| `GET /search/image/{image_id}?w=400` | Public | Backend IIIF image proxy (avoids browser hotlink/Cloudflare 403 blocks) | `200`, `400`, `502` |
 
 ---
 
