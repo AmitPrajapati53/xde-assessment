@@ -104,17 +104,14 @@ img {
 }
 
 .brand-mark {
-  width: 28px;
-  height: 28px;
-  border-radius: 7px;
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
   background: var(--text);
-  color: #fff;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-family: var(--font-sans);
-  font-size: 0.85rem;
-  font-weight: 700;
+  flex-shrink: 0;
 }
 
 .nav-links {

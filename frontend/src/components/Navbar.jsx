@@ -1,5 +1,6 @@
 import { NavLink, useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
+import BrandMark from "./BrandMark";
 
 export default function Navbar() {
   const { user, logout } = useAuth();
@@ -14,9 +15,7 @@ export default function Navbar() {
     <header className="navbar">
       <div className="navbar-inner">
         <NavLink to="/boards" className="brand">
-          <span className="brand-mark" aria-hidden="true">
-            M
-          </span>
+          <BrandMark />
           <span>Mood Board</span>
         </NavLink>
 

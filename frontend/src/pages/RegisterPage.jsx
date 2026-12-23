@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link, Navigate, useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
+import BrandMark from "../components/BrandMark";
 import ErrorBanner from "../components/ErrorBanner";
 import LoadingSpinner from "../components/LoadingSpinner";
 
@@ -72,9 +73,7 @@ export default function RegisterPage() {
       <div className="auth-wrapper">
         <div className="auth-card">
           <div className="auth-brand">
-            <span className="brand-mark" aria-hidden="true">
-              M
-            </span>
+            <BrandMark />
             <span>Mood Board</span>
           </div>
 
